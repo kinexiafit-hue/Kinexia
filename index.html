@@ -1,0 +1,1169 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="KINEXIA™ — Personal Training, Recovery Sessions y Fitness Consulting en Miami, FL. Entrenamiento personalizado basado en ciencia. Agenda tu consulta gratuita.">
+<meta name="keywords" content="personal trainer miami, entrenamiento personalizado miami, recovery sessions miami, fitness consulting miami, kinexia, álvaro duque">
+<meta property="og:title" content="KINEXIA™ — Performance · Recovery · Wellness · Miami">
+<meta property="og:description" content="Entrenamiento personalizado, recuperación activa y asesoría en fitness. La ciencia del movimiento al servicio de tu cuerpo.">
+<meta property="og:type" content="website">
+<title>KINEXIA™ — Performance · Recovery · Wellness · Miami</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;800;900&family=Inter:wght@200;300;400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+/* ════════════════════════════════════════
+   TOKENS
+════════════════════════════════════════ */
+:root {
+  --e:    #00C2FF;
+  --teal: #00E5C8;
+  --pulse:#0077CC;
+  --deep: #003F6B;
+  --black:#07090D;
+  --car:  #0D1117;
+  --slate:#141B27;
+  --navy: #1A2438;
+  --steel:#28354F;
+  --mist: #5E6E8A;
+  --fog:  #8C9AB5;
+  --white:#DCE6F5;
+  --pure: #FFFFFF;
+  --grad: linear-gradient(135deg,var(--e),var(--teal));
+  --r:    14px;
+  --nav-h:72px;
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;font-size:16px;}
+body{background:var(--black);color:var(--white);font-family:'Inter',sans-serif;font-weight:300;line-height:1.7;overflow-x:hidden;}
+img{display:block;max-width:100%;}
+a{color:inherit;text-decoration:none;}
+button{cursor:pointer;font-family:'Inter',sans-serif;}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar{width:4px;}
+::-webkit-scrollbar-track{background:var(--black);}
+::-webkit-scrollbar-thumb{background:var(--steel);border-radius:2px;}
+::-webkit-scrollbar-thumb:hover{background:var(--e);}
+
+/* ── UTILS ── */
+.label {font-family:'Space Grotesk',sans-serif;font-size:10px;font-weight:700;letter-spacing:.42em;text-transform:uppercase;color:var(--e);}
+.grad-text{background:linear-gradient(90deg,var(--e),var(--teal));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.divider{width:100%;height:1px;background:linear-gradient(90deg,transparent,var(--steel),transparent);}
+
+/* ── GRID BG ── */
+.grid-bg {
+  background-image:linear-gradient(rgba(0,194,255,.028) 1px,transparent 1px),linear-gradient(90deg,rgba(0,194,255,.028) 1px,transparent 1px);
+  background-size:64px 64px;
+}
+
+/* ════════════════════════════════════════
+   NAVBAR
+════════════════════════════════════════ */
+#navbar {
+  position:fixed;top:0;left:0;right:0;z-index:1000;
+  height:var(--nav-h);
+  background:rgba(7,9,13,0);
+  backdrop-filter:blur(0px);
+  border-bottom:1px solid transparent;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 5%;
+  transition:all .35s ease;
+}
+#navbar.scrolled{background:rgba(7,9,13,.92);backdrop-filter:blur(18px);border-bottom-color:var(--steel);}
+.nav-logo{font-family:'Orbitron',sans-serif;font-size:20px;font-weight:800;letter-spacing:.1em;color:var(--pure);}
+.nav-logo span{color:var(--e);}
+.nav-links{display:flex;align-items:center;gap:36px;}
+.nav-link{font-family:'Space Grotesk',sans-serif;font-size:12px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--mist);transition:color .2s;position:relative;}
+.nav-link::after{content:'';position:absolute;bottom:-4px;left:0;right:0;height:1px;background:var(--e);transform:scaleX(0);transition:transform .25s;}
+.nav-link:hover{color:var(--e);}
+.nav-link:hover::after{transform:scaleX(1);}
+.nav-cta{padding:10px 24px;background:var(--e);color:var(--black);font-family:'Space Grotesk',sans-serif;font-size:12px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;border-radius:6px;border:none;transition:background .2s,transform .15s;}
+.nav-cta:hover{background:var(--teal);transform:translateY(-1px);}
+.hamburger{display:none;flex-direction:column;gap:5px;background:none;border:none;padding:4px;}
+.hamburger span{width:24px;height:2px;background:var(--white);border-radius:2px;transition:all .3s;}
+.hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg);}
+.hamburger.open span:nth-child(2){opacity:0;}
+.hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+.mobile-menu{display:none;position:fixed;top:var(--nav-h);left:0;right:0;bottom:0;background:rgba(7,9,13,.97);backdrop-filter:blur(20px);flex-direction:column;align-items:center;justify-content:center;gap:40px;z-index:999;}
+.mobile-menu.open{display:flex;}
+.mobile-menu .nav-link{font-size:20px;color:var(--white);}
+
+/* ════════════════════════════════════════
+   HERO
+════════════════════════════════════════ */
+#hero {
+  min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;
+  text-align:center;padding:calc(var(--nav-h) + 48px) 5% 80px;
+  position:relative;overflow:hidden;
+}
+.hero-orb {
+  position:absolute;width:900px;height:900px;border-radius:50%;
+  background:radial-gradient(circle,rgba(0,194,255,.09) 0%,rgba(0,63,107,.04) 40%,transparent 70%);
+  top:50%;left:50%;transform:translate(-50%,-50%);
+  animation:orbPulse 6s ease-in-out infinite;pointer-events:none;
+}
+@keyframes orbPulse{0%,100%{transform:translate(-50%,-50%) scale(1);}50%{transform:translate(-50%,-50%) scale(1.1);opacity:.8;}}
+.hero-kicker{display:flex;align-items:center;gap:16px;margin-bottom:32px;position:relative;z-index:2;}
+.hero-kicker::before,.hero-kicker::after{content:'';width:48px;height:1px;background:var(--e);opacity:.5;}
+.hero-wordmark{
+  font-family:'Orbitron',sans-serif;font-size:clamp(60px,12vw,140px);
+  font-weight:900;letter-spacing:.07em;color:var(--pure);line-height:.95;
+  margin-bottom:16px;position:relative;z-index:2;
+}
+.hero-wordmark .X{
+  color:transparent;-webkit-text-stroke:2px var(--e);
+  filter:drop-shadow(0 0 28px rgba(0,194,255,.6));
+  animation:xGlow 3.5s ease-in-out infinite;
+}
+@keyframes xGlow{0%,100%{filter:drop-shadow(0 0 28px rgba(0,194,255,.6));}50%{filter:drop-shadow(0 0 56px rgba(0,194,255,.95));}}
+.hero-sub{font-family:'Space Grotesk',sans-serif;font-size:clamp(11px,1.5vw,14px);font-weight:500;letter-spacing:.3em;text-transform:uppercase;color:var(--mist);margin-bottom:40px;position:relative;z-index:2;}
+.hero-headline{font-family:'Orbitron',sans-serif;font-size:clamp(18px,3.5vw,38px);font-weight:700;color:var(--white);max-width:740px;line-height:1.2;margin-bottom:16px;position:relative;z-index:2;}
+.hero-headline span{color:var(--e);}
+.hero-body{font-size:clamp(14px,1.5vw,17px);color:var(--fog);max-width:560px;line-height:1.9;margin-bottom:48px;position:relative;z-index:2;}
+.hero-btns{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;position:relative;z-index:2;}
+.btn-primary{padding:16px 40px;background:var(--e);color:var(--black);font-family:'Space Grotesk',sans-serif;font-size:13px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;border-radius:8px;border:none;transition:all .2s;}
+.btn-primary:hover{background:var(--teal);transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,194,255,.25);}
+.btn-outline{padding:16px 40px;border:1px solid rgba(0,194,255,.35);color:var(--e);font-family:'Space Grotesk',sans-serif;font-size:13px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;border-radius:8px;background:none;transition:all .2s;}
+.btn-outline:hover{background:rgba(0,194,255,.08);border-color:var(--e);transform:translateY(-2px);}
+.hero-stats{display:flex;gap:48px;justify-content:center;flex-wrap:wrap;margin-top:72px;position:relative;z-index:2;}
+.stat-item{text-align:center;}
+.stat-val{font-family:'Orbitron',sans-serif;font-size:clamp(28px,4vw,44px);font-weight:900;color:var(--pure);}
+.stat-val span{color:var(--e);}
+.stat-lbl{font-family:'Space Grotesk',sans-serif;font-size:11px;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:var(--mist);margin-top:4px;}
+.scroll-hint{position:absolute;bottom:32px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;z-index:2;animation:bounce 2s ease-in-out infinite;}
+@keyframes bounce{0%,100%{transform:translateX(-50%) translateY(0);}50%{transform:translateX(-50%) translateY(8px);}}
+.scroll-hint span{font-family:'Space Grotesk',sans-serif;font-size:9px;letter-spacing:.3em;text-transform:uppercase;color:var(--mist);}
+.scroll-arrow{width:1px;height:40px;background:linear-gradient(180deg,transparent,var(--e));}
+
+/* ════════════════════════════════════════
+   SECTIONS LAYOUT
+════════════════════════════════════════ */
+.section{padding:100px 5%;}
+.section-inner{max-width:1140px;margin:0 auto;}
+.sec-header{margin-bottom:56px;}
+.sec-title{font-family:'Orbitron',sans-serif;font-size:clamp(28px,4vw,48px);font-weight:800;letter-spacing:.04em;color:var(--pure);margin-top:12px;line-height:1.05;}
+.sec-title span{color:var(--e);}
+.sec-lead{font-size:15px;color:var(--fog);max-width:600px;line-height:1.9;margin-top:16px;}
+
+/* ── REVEAL ANIMATION ── */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .65s ease,transform .65s ease;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+.reveal-delay-1{transition-delay:.1s;}
+.reveal-delay-2{transition-delay:.2s;}
+.reveal-delay-3{transition-delay:.3s;}
+.reveal-delay-4{transition-delay:.4s;}
+
+/* ════════════════════════════════════════
+   ABOUT
+════════════════════════════════════════ */
+#about{background:var(--black);}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;}
+.about-visual{position:relative;}
+.about-card{background:linear-gradient(135deg,#061222,var(--slate));border:1px solid var(--steel);border-radius:20px;padding:48px;position:relative;overflow:hidden;}
+.about-card::before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(0,194,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(0,194,255,.03) 1px,transparent 1px);background-size:40px 40px;}
+.about-icon-box{
+  width:90px;height:90px;border-radius:16px;background:rgba(0,194,255,.07);
+  border:1px solid rgba(0,194,255,.2);display:flex;align-items:center;justify-content:center;
+  font-size:40px;margin-bottom:24px;position:relative;z-index:2;
+}
+.about-name{font-family:'Orbitron',sans-serif;font-size:28px;font-weight:800;color:var(--pure);margin-bottom:4px;position:relative;z-index:2;}
+.about-title{font-size:13px;color:var(--e);font-family:'Space Grotesk',sans-serif;letter-spacing:.12em;text-transform:uppercase;margin-bottom:20px;position:relative;z-index:2;}
+.about-bio{font-size:14px;color:var(--fog);line-height:1.85;position:relative;z-index:2;}
+.about-badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px;position:relative;z-index:2;}
+.badge{padding:5px 14px;background:rgba(0,194,255,.08);border:1px solid rgba(0,194,255,.2);border-radius:20px;font-family:'Space Grotesk',sans-serif;font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--e);}
+.about-content .sec-lead{margin-top:0;}
+.about-points{display:flex;flex-direction:column;gap:20px;margin-top:32px;}
+.about-point{display:flex;align-items:flex-start;gap:16px;}
+.point-dot{width:10px;height:10px;border-radius:50%;background:var(--e);flex-shrink:0;margin-top:6px;box-shadow:0 0 10px rgba(0,194,255,.5);}
+.point-text{font-size:14px;color:var(--white);line-height:1.7;}
+.point-text em{color:var(--mist);font-style:normal;display:block;font-size:12px;margin-top:2px;}
+
+/* ════════════════════════════════════════
+   SERVICES
+════════════════════════════════════════ */
+#services{background:var(--car);}
+.services-tabs{display:flex;gap:0;border-radius:12px;overflow:hidden;border:1px solid var(--steel);margin-bottom:40px;}
+.svc-tab{flex:1;padding:16px;text-align:center;background:var(--slate);font-family:'Space Grotesk',sans-serif;font-size:11px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--mist);border:none;transition:all .25s;cursor:pointer;}
+.svc-tab.active,.svc-tab:hover{background:var(--navy);color:var(--e);}
+.svc-tab.active{border-bottom:2px solid var(--e);}
+.svc-panel{display:none;}
+.svc-panel.active{display:block;}
+.svc-main{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start;}
+.svc-info{}
+.svc-icon-wrap{width:64px;height:64px;border-radius:14px;background:rgba(0,194,255,.07);border:1px solid rgba(0,194,255,.2);display:flex;align-items:center;justify-content:center;font-size:28px;margin-bottom:20px;}
+.svc-name{font-family:'Orbitron',sans-serif;font-size:clamp(28px,4vw,44px);font-weight:800;letter-spacing:.04em;color:var(--pure);line-height:1;margin-bottom:8px;}
+.svc-name span{color:var(--e);}
+.svc-sub{font-family:'Space Grotesk',sans-serif;font-size:12px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--mist);margin-bottom:20px;}
+.svc-desc{font-size:15px;color:var(--fog);line-height:1.9;margin-bottom:28px;}
+.svc-includes{display:flex;flex-direction:column;gap:10px;margin-bottom:28px;}
+.inc-row{display:flex;align-items:flex-start;gap:12px;}
+.inc-dot{width:6px;height:6px;border-radius:50%;background:var(--e);flex-shrink:0;margin-top:7px;box-shadow:0 0 8px rgba(0,194,255,.5);}
+.inc-text{font-size:13px;color:var(--white);line-height:1.55;}
+.svc-price-box{background:linear-gradient(135deg,#061222,#0A1F35);border:1px solid var(--e);border-radius:16px;padding:32px;}
+.spb-from{font-family:'Space Grotesk',sans-serif;font-size:10px;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--e);margin-bottom:6px;}
+.spb-amount{font-family:'Orbitron',sans-serif;font-size:52px;font-weight:900;color:var(--pure);line-height:1;}
+.spb-unit{font-size:13px;color:var(--mist);margin-bottom:24px;}
+.spb-features{display:flex;flex-direction:column;gap:8px;margin-bottom:24px;}
+.spb-feat{font-size:13px;color:var(--fog);display:flex;align-items:center;gap:10px;}
+.spb-feat::before{content:'✦';color:var(--e);font-size:9px;flex-shrink:0;}
+.spb-cta{display:block;width:100%;padding:14px;background:var(--e);color:var(--black);font-family:'Space Grotesk',sans-serif;font-size:12px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;border-radius:8px;border:none;text-align:center;transition:background .2s;}
+.spb-cta:hover{background:var(--teal);}
+
+/* ════════════════════════════════════════
+   METHOD
+════════════════════════════════════════ */
+#method{background:var(--black);}
+.method-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;border-radius:16px;overflow:hidden;}
+.m-step{background:var(--car);padding:40px 28px;position:relative;transition:background .25s;}
+.m-step:hover{background:var(--slate);}
+.m-step::after{content:'→';position:absolute;right:-14px;top:50%;transform:translateY(-50%);color:var(--e);font-size:20px;font-weight:700;z-index:1;}
+.m-step:last-child::after{display:none;}
+.m-phase{font-family:'Space Grotesk',sans-serif;font-size:10px;font-weight:700;letter-spacing:.25em;text-transform:uppercase;color:var(--e);margin-bottom:14px;}
+.m-name{font-family:'Orbitron',sans-serif;font-size:20px;font-weight:700;color:var(--pure);margin-bottom:12px;line-height:1.1;}
+.m-desc{font-size:13px;color:var(--mist);line-height:1.75;}
+
+/* ════════════════════════════════════════
+   TESTIMONIALS
+════════════════════════════════════════ */
+#testimonials{background:var(--car);}
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+.testi-card{background:var(--slate);border:1px solid var(--steel);border-radius:16px;padding:32px;transition:border-color .25s,transform .25s;}
+.testi-card:hover{border-color:rgba(0,194,255,.3);transform:translateY(-3px);}
+.testi-stars{color:var(--e);font-size:15px;letter-spacing:2px;margin-bottom:16px;}
+.testi-quote{font-size:14px;color:var(--white);line-height:1.8;font-style:italic;font-weight:300;margin-bottom:20px;}
+.testi-quote::before{content:'"';color:var(--e);font-size:36px;font-family:'Orbitron',sans-serif;line-height:0;vertical-align:-14px;margin-right:4px;}
+.testi-author{font-family:'Space Grotesk',sans-serif;font-size:12px;font-weight:700;letter-spacing:.1em;color:var(--e);margin-bottom:2px;}
+.testi-role{font-size:11px;color:var(--mist);}
+
+/* ════════════════════════════════════════
+   BOOKING
+════════════════════════════════════════ */
+#booking{background:var(--black);}
+.booking-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:56px;align-items:start;}
+.booking-info{}
+.booking-why{display:flex;flex-direction:column;gap:20px;margin-top:32px;}
+.bw-item{display:flex;align-items:flex-start;gap:16px;}
+.bw-icon{width:44px;height:44px;border-radius:10px;background:rgba(0,194,255,.07);border:1px solid rgba(0,194,255,.15);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;}
+.bw-text strong{display:block;font-size:14px;font-weight:600;color:var(--white);margin-bottom:3px;}
+.bw-text span{font-size:13px;color:var(--mist);}
+.booking-form-wrap{background:var(--car);border:1px solid var(--steel);border-radius:20px;padding:48px;}
+.form-title{font-family:'Orbitron',sans-serif;font-size:22px;font-weight:700;color:var(--pure);margin-bottom:8px;}
+.form-sub{font-size:13px;color:var(--mist);margin-bottom:32px;}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.form-field{display:flex;flex-direction:column;gap:6px;margin-bottom:16px;}
+.form-field label{font-family:'Space Grotesk',sans-serif;font-size:10px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--mist);}
+.form-field input,
+.form-field select,
+.form-field textarea{
+  background:var(--slate);border:1px solid var(--steel);border-radius:8px;
+  padding:13px 16px;color:var(--white);font-family:'Inter',sans-serif;font-size:14px;font-weight:300;
+  transition:border-color .2s,box-shadow .2s;outline:none;width:100%;
+}
+.form-field input::placeholder,
+.form-field textarea::placeholder{color:var(--mist);}
+.form-field input:focus,
+.form-field select:focus,
+.form-field textarea:focus{border-color:var(--e);box-shadow:0 0 0 3px rgba(0,194,255,.1);}
+.form-field select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%235E6E8A' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center;}
+.form-field select option{background:var(--slate);color:var(--white);}
+.form-field textarea{resize:vertical;min-height:100px;}
+.form-submit{width:100%;padding:16px;background:var(--e);color:var(--black);font-family:'Space Grotesk',sans-serif;font-size:13px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;border-radius:8px;border:none;transition:all .2s;margin-top:8px;}
+.form-submit:hover{background:var(--teal);transform:translateY(-1px);box-shadow:0 8px 24px rgba(0,194,255,.25);}
+.form-submit:disabled{opacity:.6;cursor:not-allowed;transform:none;}
+.form-note{font-size:11px;color:var(--mist);text-align:center;margin-top:12px;}
+.form-success{display:none;text-align:center;padding:40px 24px;}
+.form-success.show{display:block;}
+.success-icon{font-size:48px;margin-bottom:16px;}
+.success-title{font-family:'Orbitron',sans-serif;font-size:20px;font-weight:700;color:var(--pure);margin-bottom:8px;}
+.success-text{font-size:14px;color:var(--mist);line-height:1.7;}
+
+/* ════════════════════════════════════════
+   FAQ
+════════════════════════════════════════ */
+#faq{background:var(--car);}
+.faq-list{display:flex;flex-direction:column;gap:2px;border-radius:16px;overflow:hidden;}
+.faq-item{background:var(--slate);}
+.faq-q{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:24px 28px;cursor:pointer;transition:background .2s;}
+.faq-q:hover{background:var(--navy);}
+.faq-q-text{font-family:'Space Grotesk',sans-serif;font-size:15px;font-weight:600;color:var(--white);}
+.faq-arrow{width:24px;height:24px;border-radius:50%;background:rgba(0,194,255,.1);border:1px solid rgba(0,194,255,.2);display:flex;align-items:center;justify-content:center;color:var(--e);font-size:14px;flex-shrink:0;transition:transform .3s,background .2s;}
+.faq-item.open .faq-arrow{transform:rotate(45deg);background:var(--e);color:var(--black);}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .35s ease,padding .35s;}
+.faq-a-inner{padding:0 28px;font-size:14px;color:var(--fog);line-height:1.85;}
+.faq-item.open .faq-a{max-height:300px;}
+.faq-item.open .faq-a-inner{padding-bottom:24px;}
+
+/* ════════════════════════════════════════
+   CONTACT
+════════════════════════════════════════ */
+#contact{background:var(--black);}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;}
+.contact-channels{display:flex;flex-direction:column;gap:16px;margin-top:32px;}
+.ch-card{display:flex;align-items:center;gap:16px;background:var(--car);border:1px solid var(--steel);border-radius:12px;padding:20px 24px;transition:border-color .2s,transform .2s;}
+.ch-card:hover{border-color:var(--e);transform:translateX(4px);}
+.ch-icon{width:44px;height:44px;border-radius:10px;background:rgba(0,194,255,.07);border:1px solid rgba(0,194,255,.15);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;}
+.ch-platform{font-family:'Space Grotesk',sans-serif;font-size:10px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--mist);margin-bottom:2px;}
+.ch-handle{font-size:14px;font-weight:500;color:var(--white);}
+.contact-map-box{background:var(--car);border:1px solid var(--steel);border-radius:20px;overflow:hidden;}
+.map-header{padding:24px 28px;border-bottom:1px solid var(--steel);}
+.map-title{font-family:'Orbitron',sans-serif;font-size:18px;font-weight:700;color:var(--pure);margin-bottom:4px;}
+.map-sub{font-size:13px;color:var(--mist);}
+.map-visual{height:280px;background:linear-gradient(135deg,#061222,#0A1F35);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;}
+.map-visual::before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(0,194,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(0,194,255,.04) 1px,transparent 1px);background-size:32px 32px;}
+.map-pin{position:relative;z-index:2;text-align:center;}
+.map-pin-icon{font-size:48px;display:block;margin-bottom:12px;filter:drop-shadow(0 0 12px rgba(0,194,255,.5));}
+.map-pin-label{font-family:'Orbitron',sans-serif;font-size:16px;font-weight:700;color:var(--pure);}
+.map-pin-sub{font-size:12px;color:var(--e);margin-top:4px;font-family:'Space Grotesk',sans-serif;letter-spacing:.15em;}
+
+/* ════════════════════════════════════════
+   FOOTER
+════════════════════════════════════════ */
+footer{background:var(--car);border-top:1px solid var(--steel);padding:64px 5% 32px;}
+.footer-main{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:48px;max-width:1140px;margin:0 auto 48px;}
+.footer-brand .ft-logo{font-family:'Orbitron',sans-serif;font-size:22px;font-weight:800;letter-spacing:.1em;color:var(--pure);margin-bottom:8px;}
+.footer-brand .ft-logo span{color:var(--e);}
+.footer-brand p{font-size:13px;color:var(--mist);line-height:1.8;max-width:260px;margin-bottom:20px;}
+.footer-social{display:flex;gap:10px;flex-wrap:wrap;}
+.soc-btn{width:36px;height:36px;border-radius:8px;background:var(--slate);border:1px solid var(--steel);display:flex;align-items:center;justify-content:center;font-size:14px;transition:all .2s;cursor:pointer;}
+.soc-btn:hover{background:rgba(0,194,255,.1);border-color:var(--e);}
+.footer-col h4{font-family:'Space Grotesk',sans-serif;font-size:10px;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--e);margin-bottom:20px;}
+.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:10px;}
+.footer-col ul li a{font-size:13px;color:var(--mist);transition:color .2s;}
+.footer-col ul li a:hover{color:var(--e);}
+.footer-bottom{max-width:1140px;margin:0 auto;padding-top:32px;border-top:1px solid var(--steel);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;}
+.footer-copy{font-size:12px;color:var(--mist);}
+.footer-legal{display:flex;gap:24px;}
+.footer-legal a{font-size:12px;color:var(--mist);transition:color .2s;}
+.footer-legal a:hover{color:var(--e);}
+
+/* ════════════════════════════════════════
+   FLOATING CTA
+════════════════════════════════════════ */
+.float-wa{
+  position:fixed;bottom:28px;right:28px;z-index:500;
+  width:56px;height:56px;border-radius:50%;
+  background:linear-gradient(135deg,#25D366,#1BA851);
+  display:flex;align-items:center;justify-content:center;
+  font-size:26px;box-shadow:0 4px 20px rgba(37,211,102,.4);
+  transition:transform .2s,box-shadow .2s;cursor:pointer;
+  text-decoration:none;
+}
+.float-wa:hover{transform:scale(1.1);box-shadow:0 8px 28px rgba(37,211,102,.55);}
+
+/* ════════════════════════════════════════
+   RESPONSIVE
+════════════════════════════════════════ */
+@media(max-width:900px){
+  .nav-links,.nav-cta{display:none;}
+  .hamburger{display:flex;}
+  .about-grid,.services-tabs,.svc-main,.booking-grid,.contact-grid{grid-template-columns:1fr;}
+  .form-row{grid-template-columns:1fr;}
+  .method-steps{grid-template-columns:1fr 1fr;}
+  .m-step::after{display:none;}
+  .testi-grid{grid-template-columns:1fr;}
+  .footer-main{grid-template-columns:1fr 1fr;}
+  .hero-stats{gap:24px;}
+}
+@media(max-width:600px){
+  .section{padding:72px 5%;}
+  .method-steps{grid-template-columns:1fr;}
+  .footer-main{grid-template-columns:1fr;}
+  .hero-wordmark{font-size:clamp(52px,14vw,80px);}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation-duration:.01ms !important;transition-duration:.01ms !important;}
+}
+</style>
+</head>
+<body class="grid-bg">
+
+<!-- ── NAVBAR ── -->
+<nav id="navbar">
+  <a href="#hero" class="nav-logo">KINE<span>X</span>IA™</a>
+  <div class="nav-links">
+    <a href="#about"        class="nav-link">Nosotros</a>
+    <a href="#services"     class="nav-link">Servicios</a>
+    <a href="#method"       class="nav-link">Método</a>
+    <a href="#testimonials" class="nav-link">Resultados</a>
+    <a href="#faq"          class="nav-link">FAQ</a>
+    <a href="#contact"      class="nav-link">Contacto</a>
+  </div>
+  <button class="nav-cta" onclick="scrollTo('booking')">Consulta Gratis</button>
+  <button class="hamburger" id="hamburger" aria-label="Menú">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- ── MOBILE MENU ── -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#about"        class="nav-link" onclick="closeMobile()">Nosotros</a>
+  <a href="#services"     class="nav-link" onclick="closeMobile()">Servicios</a>
+  <a href="#method"       class="nav-link" onclick="closeMobile()">Método</a>
+  <a href="#testimonials" class="nav-link" onclick="closeMobile()">Resultados</a>
+  <a href="#faq"          class="nav-link" onclick="closeMobile()">FAQ</a>
+  <a href="#contact"      class="nav-link" onclick="closeMobile()">Contacto</a>
+  <button class="btn-primary" onclick="scrollTo('booking');closeMobile()">Consulta Gratis</button>
+</div>
+
+<!-- ════════════════════════════════════════
+     HERO
+════════════════════════════════════════ -->
+<section id="hero">
+  <div class="hero-orb"></div>
+  <div class="hero-kicker label">Miami, FL · Bilingüe · Ciencia Aplicada</div>
+  <div class="hero-wordmark">KINE<span class="X">X</span>IA<sup style="font-size:.18em;font-family:Inter;font-weight:200;color:var(--mist);vertical-align:super;">™</sup></div>
+  <div class="hero-sub">Performance · Recovery · Wellness</div>
+  <h1 class="hero-headline">La <span>ciencia del movimiento</span><br>al servicio de tu cuerpo</h1>
+  <p class="hero-body">Entrenamiento personalizado, recuperación activa y asesoría estratégica en fitness — diseñados desde tu biología, construidos para resultados reales que se mantienen.</p>
+  <div class="hero-btns">
+    <button class="btn-primary" onclick="scrollTo('booking')">Agenda tu consulta gratis</button>
+    <button class="btn-outline" onclick="scrollTo('services')">Ver servicios</button>
+  </div>
+  <div class="hero-stats">
+    <div class="stat-item">
+      <div class="stat-val"><span>100</span>%</div>
+      <div class="stat-lbl">Programas personalizados</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-val"><span>3</span></div>
+      <div class="stat-lbl">Líneas de servicio</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-val">ES<span>+</span>EN</div>
+      <div class="stat-lbl">Bilingüe nativo</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-val"><span>★</span>5.0</div>
+      <div class="stat-lbl">Rating clientes</div>
+    </div>
+  </div>
+  <div class="scroll-hint">
+    <span>Scroll</span>
+    <div class="scroll-arrow"></div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ════════════════════════════════════════
+     ABOUT
+════════════════════════════════════════ -->
+<section id="about" class="section">
+  <div class="section-inner">
+    <div class="about-grid">
+      <div class="about-visual reveal">
+        <div class="about-card">
+          <div class="about-icon-box">💪</div>
+          <div class="about-name">Álvaro Duque</div>
+          <div class="about-title">Exercise Therapy Specialist · Personal Trainer</div>
+          <div class="about-bio">Especialista en ciencia del movimiento con formación clínica y más de 19 meses de experiencia como Wellness Coordinator. Mi enfoque integra el rigor científico del ejercicio terapéutico con la intensidad del entrenamiento de alto rendimiento — para que cada cliente entienda su cuerpo y lo transforme con método.</div>
+          <div class="about-badges">
+            <span class="badge">Exercise Therapy</span>
+            <span class="badge">Personal Training</span>
+            <span class="badge">GLP-1 Protocols</span>
+            <span class="badge">Nutrition</span>
+            <span class="badge">Recovery</span>
+            <span class="badge">Miami</span>
+          </div>
+        </div>
+      </div>
+      <div class="about-content reveal reveal-delay-2">
+        <div class="label">Sobre KINEXIA™</div>
+        <h2 class="sec-title">Entrenamos con <span>ciencia</span>, no con tendencias</h2>
+        <p class="sec-lead">KINEXIA™ no es un gym. Es un sistema integrado de rendimiento humano donde cada decisión tiene base científica y cada cliente tiene un camino propio.</p>
+        <div class="about-points">
+          <div class="about-point">
+            <div class="point-dot"></div>
+            <div class="point-text">Evaluación completa antes de cualquier prescripción de ejercicio<em>Entendemos tu cuerpo antes de moverlo</em></div>
+          </div>
+          <div class="about-point">
+            <div class="point-dot"></div>
+            <div class="point-text">Programas construidos desde tu biología, no desde plantillas genéricas<em>Cada cliente es un caso único con solución única</em></div>
+          </div>
+          <div class="about-point">
+            <div class="point-dot"></div>
+            <div class="point-text">Integración de entrenamiento, recovery y nutrición como un sistema<em>No tratamos músculos — trabajamos personas completas</em></div>
+          </div>
+          <div class="about-point">
+            <div class="point-dot"></div>
+            <div class="point-text">Bilingüe nativo — servicios en español e inglés<em>Miami es nuestra casa y nuestro mercado</em></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ════════════════════════════════════════
+     SERVICES
+════════════════════════════════════════ -->
+<section id="services" class="section">
+  <div class="section-inner">
+    <div class="sec-header reveal">
+      <div class="label">Líneas de Servicio</div>
+      <h2 class="sec-title">Tres formas de <span>transformar</span> tu cuerpo</h2>
+      <p class="sec-lead">Cada servicio es completo por sí solo — y aún más poderoso cuando los combinas. Elige el punto de entrada que más necesitas hoy.</p>
+    </div>
+
+    <div class="services-tabs reveal reveal-delay-1">
+      <button class="svc-tab active" onclick="showService('train',this)">⚡ KINEXIA TRAIN™</button>
+      <button class="svc-tab" onclick="showService('restore',this)">🌊 KINEXIA RESTORE™</button>
+      <button class="svc-tab" onclick="showService('advise',this)">🧠 KINEXIA ADVISE™</button>
+    </div>
+
+    <!-- TRAIN -->
+    <div class="svc-panel active" id="panel-train">
+      <div class="svc-main">
+        <div class="svc-info">
+          <div class="svc-icon-wrap">⚡</div>
+          <div class="svc-name">KINEXIA <span>TRAIN™</span></div>
+          <div class="svc-sub">Personal Training · High Performance</div>
+          <p class="svc-desc">Entrenamiento 1:1 construido desde tu evaluación inicial — no desde un template. Cada sesión tiene un propósito, cada ejercicio una razón. Progresión inteligente que produce resultados visibles y sostenibles.</p>
+          <div class="svc-includes">
+            <div class="inc-row"><div class="inc-dot"></div><div class="inc-text">Evaluación postural y funcional completa al inicio</div></div>
+            <div class="inc-row"><div class="inc-dot"></div><div class="inc-text">Programa 100% personalizado con progresión sistemática</div></div>
+            <div class="inc-row"><div class="inc-dot"></div><div class="inc-text">Corrección técnica en tiempo real — cada rep cuenta</div></div>
+            <div class="inc-row"><div class="inc-dot"></div><div class="inc-text">Seguimiento semanal por WhatsApp incluido</div></div>
+            <div class="inc-row"><div class="inc-dot"></div><div class="inc-text">Re-evaluación y ajuste mensual de programa</div></div>
+            <div class="inc-row"><div class="inc-dot"></div><div class="inc-text">Orientación nutricional básica integrada</div></div>
+          </div>
+          <button class="btn-primary" onclick="scrollTo('booking')">Reservar sesión →</button>
+        </div>
+        <div class="svc-price-box">
+          <div class="spb-from">Desde</div>
+          <div class="spb-amount">$85</div>
+          <div class="spb-unit">/ sesión individual · 60 min</div>
+          <div class="spb-features">
+            <div class="spb-feat">Pack 8 sesiones/mes — $560 (ahorra $120)</div>
+            <div class="spb-feat">Pack Elite 12 sesiones — $780/mes</div>
+            <div class="spb-feat">Primera consulta: siempre gratis</div>
+            <div class="spb-feat">Horarios flexibles — AM y PM disponibles</div>
+          </div>
+          <button class="spb-cta" onclick="scrollTo('booking')">Agendar consulta gratuita</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- RESTORE -->
+    <div class="svc-panel" id="panel-restore">
+      <div class="svc-main">
+        <div class="svc-info">
+          <div class="svc-icon-wrap" style="background:rgba(0,229,200,.07);border-color:rgba(0,229,200,.2);">🌊</div>
+          <div class="svc-name" style="color:var(--pure);">KINEXIA <span style="color:var(--teal);">RESTORE™</span></div>
+          <div class="svc-sub">Recovery Sessions · Recuperación Activa</div>
+          <p class="svc-desc">El cuerpo que más rinde es el que mejor se recupera. KINEXIA RESTORE™ trabaja el tejido conectivo, restaura el movimiento y devuelve al cuerpo a su estado óptimo — sin pastillas, con método.</p>
+          <div class="svc-includes">
+            <div class="inc-row"><div class="inc-dot" style="background:var(--teal);box-shadow:0 0 8px rgba(0,229,200,.4);"></div><div class="inc-text">Liberación miofascial y técnicas de tejido blando</div></div>
+            <div class="inc-row"><div class="inc-dot" style="background:var(--teal);box-shadow:0 0 8px rgba(0,229,200,.4);"></div><div class="inc-text">Movilidad terapéutica y control neuromuscular</div></div>
+            <div class="inc-row"><div class="inc-dot" style="background:var(--teal);box-shadow:0 0 8px rgba(0,229,200,.4);"></div><div class="inc-text">Protocolo anti-inflamatorio integrado</div></div>
+            <div class="inc-row"><div class="inc-dot" style="background:var(--teal);box-shadow:0 0 8px rgba(0,229,200,.4);"></div><div class="inc-text">Regulación del sistema nervioso autónomo</div></div>
+            <div class="inc-row"><div class="inc-dot" style="background:var(--teal);box-shadow:0 0 8px rgba(0,229,200,.4);"></div><div class="inc-text">Plan de continuación para aplicar en casa</div></div>
+            <div class="inc-row"><div class="inc-dot" style="background:var(--teal);box-shadow:0 0 8px rgba(0,229,200,.4);"></div><div class="inc-text">Ideal para programas GLP-1 y post-lesión</div></div>
+          </div>
+          <button class="btn-primary" style="background:var(--teal);color:var(--black);" onclick="scrollTo('booking')">Reservar sesión →</button>
+        </div>
+        <div class="svc-price-box" style="border-color:var(--teal);background:linear-gradient(135deg,#062218,#061222);">
+          <div class="spb-from" style="color:var(--teal);">Desde</div>
+          <div class="spb-amount">$75</div>
+          <div class="spb-unit">/ sesión de 60 minutos</div>
+          <div class="spb-features">
+            <div class="spb-feat">Pack 4 sesiones/mes — $260</div>
+            <div class="spb-feat">Combo TRAIN+RESTORE — Pack Elite $780</div>
+            <div class="spb-feat">Sesión de prueba disponible</div>
+            <div class="spb-feat">Protocolo GLP-1 especializado disponible</div>
+          </div>
+          <button class="spb-cta" style="background:var(--teal);" onclick="scrollTo('booking')">Agendar consulta gratuita</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ADVISE -->
+    <div class="svc-panel" id="panel-advise">
+      <div class="svc-main">
+        <div class="svc-info">
+          <div class="svc-icon-wrap" style="background:rgba(0,119,204,.07);border-color:rgba(0,119,204,.2);">🧠</div>
+          <div class="svc-name" style="color:var(--pure);">KINEXIA <span style="color:var(--pulse);">ADVISE™</span></div>
+          <div class="svc-sub">Fitness Consulting · B2B · Nutrición</div>
+          <p class="svc-desc">Asesoría estratégica en fitness y bienestar para individuos, clínicas y empresas en Miami. Diseño de programas, orientación nutricional y educación en salud aplicada con base científica.</p>
+          <div class="svc-includes">
+            <div class="inc-row"><div class="inc-dot" style="background:var(--pulse);box-shadow:0 0 8px rgba(0,119,204,.4);"></div><div class="inc-text">Planes de nutrición personalizados con macros</div></div>
+            <div class="inc-row"><div class="inc-dot" style="background:var(--pulse);box-shadow:0 0 8px rgba(0,119,204,.4);"></div><div class="inc-text">Consultoría para med spas y clínicas GLP-1</div></div>
+            <div class="inc-row"><div class="inc-dot" style="background:var(--pulse);box-shadow:0 0 8px rgba(0,119,204,.4);"></div><div class="inc-text">Diseño de programas de ejercicio para grupos</div></div>
+            <div class="inc-row"><div class="inc-dot" style="background:var(--pulse);box-shadow:0 0 8px rgba(0,119,204,.4);"></div><div class="inc-text">Wellness corporativo para empresas en Miami</div></div>
+            <div class="inc-row"><div class="inc-dot" style="background:var(--pulse);box-shadow:0 0 8px rgba(0,119,204,.4);"></div><div class="inc-text">Capacitación y talleres de salud y bienestar</div></div>
+            <div class="inc-row"><div class="inc-dot" style="background:var(--pulse);box-shadow:0 0 8px rgba(0,119,204,.4);"></div><div class="inc-text">Material educativo personalizado para tu organización</div></div>
+          </div>
+          <button class="btn-primary" style="background:var(--pulse);" onclick="scrollTo('booking')">Solicitar consultoría →</button>
+        </div>
+        <div class="svc-price-box" style="border-color:var(--pulse);background:linear-gradient(135deg,#001830,#061222);">
+          <div class="spb-from" style="color:var(--pulse);">Desde</div>
+          <div class="spb-amount">$150</div>
+          <div class="spb-unit">/ hora de consultoría</div>
+          <div class="spb-features">
+            <div class="spb-feat">Plan Nutricional completo — $120</div>
+            <div class="spb-feat">B2B Starter — desde $500/mes</div>
+            <div class="spb-feat">B2B Professional — desde $1,200/mes</div>
+            <div class="spb-feat">Enterprise — precio personalizado</div>
+          </div>
+          <button class="spb-cta" style="background:var(--pulse);" onclick="scrollTo('booking')">Agendar consulta gratuita</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ════════════════════════════════════════
+     METHOD
+════════════════════════════════════════ -->
+<section id="method" class="section">
+  <div class="section-inner">
+    <div class="sec-header reveal">
+      <div class="label">Cómo Trabajamos</div>
+      <h2 class="sec-title">El <span>Método</span> KINEXIA™</h2>
+      <p class="sec-lead">Un proceso diseñado para producir resultados medibles desde la primera sesión. Sin improvisación, sin atajos.</p>
+    </div>
+    <div class="method-steps reveal reveal-delay-1">
+      <div class="m-step">
+        <div class="m-phase">Fase 01</div>
+        <div class="m-name">Evaluar</div>
+        <div class="m-desc">Antes de mover un peso, entendemos tu postura, movilidad, composición corporal e historial. El diagnóstico correcto lo es todo.</div>
+      </div>
+      <div class="m-step">
+        <div class="m-phase">Fase 02</div>
+        <div class="m-name">Diseñar</div>
+        <div class="m-desc">Construimos tu programa específicamente para ti. Cada ejercicio, carga y progresión tienen una razón científica de estar ahí.</div>
+      </div>
+      <div class="m-step">
+        <div class="m-phase">Fase 03</div>
+        <div class="m-name">Ejecutar</div>
+        <div class="m-desc">Entrenamos con precisión técnica y propósito. La forma correcta produce resultados y previene lesiones. Sin atajos.</div>
+      </div>
+      <div class="m-step">
+        <div class="m-phase">Fase 04</div>
+        <div class="m-name">Evolucionar</div>
+        <div class="m-desc">Medimos, ajustamos y progresamos cada ciclo. Tu cuerpo cambia, tu programa también. El resultado es continuo.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ════════════════════════════════════════
+     TESTIMONIALS
+════════════════════════════════════════ -->
+<section id="testimonials" class="section">
+  <div class="section-inner">
+    <div class="sec-header reveal">
+      <div class="label">Resultados Reales</div>
+      <h2 class="sec-title">Lo que dicen <span>nuestros clientes</span></h2>
+      <p class="sec-lead">El mejor indicador de nuestro trabajo no es lo que decimos — es lo que ellos experimentan.</p>
+    </div>
+    <div class="testi-grid">
+      <div class="testi-card reveal">
+        <div class="testi-stars">★★★★★</div>
+        <div class="testi-quote">En tres meses con Álvaro logré más que en dos años yendo al gym solo. La diferencia es el conocimiento detrás de cada ejercicio. Cada sesión tiene un propósito claro.</div>
+        <div class="testi-author">Carlos M.</div>
+        <div class="testi-role">Brickell, Miami · Personal Training</div>
+      </div>
+      <div class="testi-card reveal reveal-delay-1">
+        <div class="testi-stars">★★★★★</div>
+        <div class="testi-quote">Tenía dolor lumbar crónico por tres años. Dos sesiones de RESTORE y sentí una diferencia que ningún médico había logrado en ese tiempo. Increíble el nivel de expertise.</div>
+        <div class="testi-author">María G.</div>
+        <div class="testi-role">Wynwood · Recovery Sessions</div>
+      </div>
+      <div class="testi-card reveal reveal-delay-2">
+        <div class="testi-stars">★★★★★</div>
+        <div class="testi-quote">Estoy en tratamiento con Ozempic y las sesiones de recovery me ayudan con la fatiga. Álvaro entiende el protocolo GLP-1 completo. Su conocimiento clínico me da mucha confianza.</div>
+        <div class="testi-author">Patricia L.</div>
+        <div class="testi-role">Coral Gables · GLP-1 Protocol</div>
+      </div>
+      <div class="testi-card reveal">
+        <div class="testi-stars">★★★★★</div>
+        <div class="testi-quote">Pensé que necesitaba solo cardio para bajar de peso. Me enseñó la ciencia real detrás de la composición corporal. Hoy tengo más músculo y menos grasa que nunca.</div>
+        <div class="testi-author">Valeria R.</div>
+        <div class="testi-role">Coral Gables · Personal Training</div>
+      </div>
+      <div class="testi-card reveal reveal-delay-1">
+        <div class="testi-stars">★★★★★</div>
+        <div class="testi-quote">Álvaro diseñó el protocolo de ejercicio para nuestros pacientes GLP-1 en la clínica. Vimos mejoras significativas en retención muscular y adherencia al tratamiento en 60 días.</div>
+        <div class="testi-author">Dr. Martínez</div>
+        <div class="testi-role">Director Médico · KINEXIA ADVISE™</div>
+      </div>
+      <div class="testi-card reveal reveal-delay-2">
+        <div class="testi-stars">★★★★★</div>
+        <div class="testi-quote">Combino TRAIN y RESTORE cada semana. Nunca había podido entrenar tan seguido sin lesionarme. La recuperación integrada es lo que hace diferente a KINEXIA de cualquier otro trainer.</div>
+        <div class="testi-author">Andrés P.</div>
+        <div class="testi-role">Coconut Grove · Pack Elite</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ════════════════════════════════════════
+     BOOKING
+════════════════════════════════════════ -->
+<section id="booking" class="section">
+  <div class="section-inner">
+    <div class="booking-grid">
+      <div class="booking-info reveal">
+        <div class="label">Agenda en Línea</div>
+        <h2 class="sec-title">Tu primera consulta <span>es gratis</span></h2>
+        <p class="sec-lead">30 minutos para entender tus objetivos, evaluar tu punto de partida y diseñar juntos el camino hacia tu mejor versión. Sin compromiso, con toda la información.</p>
+        <div class="booking-why">
+          <div class="bw-item">
+            <div class="bw-icon">🎯</div>
+            <div class="bw-text"><strong>Diagnóstico personalizado</strong><span>Evaluamos tu condición actual y tus objetivos reales</span></div>
+          </div>
+          <div class="bw-item">
+            <div class="bw-icon">📋</div>
+            <div class="bw-text"><strong>Plan de acción concreto</strong><span>Te vas con claridad sobre qué necesitas y cómo lograrlo</span></div>
+          </div>
+          <div class="bw-item">
+            <div class="bw-icon">💬</div>
+            <div class="bw-text"><strong>Sin presión de venta</strong><span>Si KINEXIA™ no es para ti, te lo decimos — y te ayudamos igual</span></div>
+          </div>
+          <div class="bw-item">
+            <div class="bw-icon">📍</div>
+            <div class="bw-text"><strong>Presencial o virtual</strong><span>Elige el formato que más te funcione — Miami o videollamada</span></div>
+          </div>
+        </div>
+        <div style="margin-top:32px;padding:24px;background:var(--car);border:1px solid var(--steel);border-radius:12px;">
+          <div class="label" style="margin-bottom:12px;">Contacto directo</div>
+          <div style="display:flex;flex-direction:column;gap:10px;">
+            <a href="mailto:kinexiafit@gmail.com" style="font-size:14px;color:var(--e);display:flex;align-items:center;gap:8px;">✉️ kinexiafit@gmail.com</a>
+            <a href="https://instagram.com/kinexia_miami" target="_blank" style="font-size:14px;color:var(--fog);display:flex;align-items:center;gap:8px;">📸 @kinexia_miami</a>
+            <span style="font-size:14px;color:var(--fog);display:flex;align-items:center;gap:8px;">📍 Miami, Florida</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- FORM -->
+      <div class="booking-form-wrap reveal reveal-delay-2">
+        <div id="bookingFormContent">
+          <div class="form-title">Agenda tu consulta</div>
+          <div class="form-sub">Completa el formulario y te contactaremos en menos de 24 horas para confirmar tu cita.</div>
+          <form id="bookingForm" onsubmit="submitForm(event)">
+            <div class="form-row">
+              <div class="form-field">
+                <label>Nombre *</label>
+                <input type="text" name="name" placeholder="Tu nombre" required>
+              </div>
+              <div class="form-field">
+                <label>Apellido *</label>
+                <input type="text" name="lastname" placeholder="Tu apellido" required>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-field">
+                <label>Email *</label>
+                <input type="email" name="email" placeholder="tu@email.com" required>
+              </div>
+              <div class="form-field">
+                <label>Teléfono / WhatsApp</label>
+                <input type="tel" name="phone" placeholder="+1 (305) 000-0000">
+              </div>
+            </div>
+            <div class="form-field">
+              <label>Servicio de interés *</label>
+              <select name="service" required>
+                <option value="" disabled selected>Selecciona un servicio</option>
+                <option value="train">⚡ KINEXIA TRAIN™ — Personal Training</option>
+                <option value="restore">🌊 KINEXIA RESTORE™ — Recovery Sessions</option>
+                <option value="advise">🧠 KINEXIA ADVISE™ — Fitness Consulting</option>
+                <option value="combo">🔥 Pack Combinado TRAIN + RESTORE</option>
+                <option value="b2b">🏢 Consultoría B2B (Clínica / Empresa)</option>
+                <option value="nutrition">🍽️ Plan Nutricional</option>
+                <option value="glp1">💊 Protocolo GLP-1 Supervisado</option>
+              </select>
+            </div>
+            <div class="form-row">
+              <div class="form-field">
+                <label>Disponibilidad preferida</label>
+                <select name="availability">
+                  <option value="" disabled selected>¿Cuándo prefieres?</option>
+                  <option>Mañanas (7am–12pm)</option>
+                  <option>Mediodía (12pm–3pm)</option>
+                  <option>Tardes (3pm–7pm)</option>
+                  <option>Noches (7pm–9pm)</option>
+                  <option>Fines de semana</option>
+                  <option>Flexible</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label>Modalidad</label>
+                <select name="modality">
+                  <option value="" disabled selected>¿Presencial o virtual?</option>
+                  <option>Presencial — Miami, FL</option>
+                  <option>Virtual — Videollamada</option>
+                  <option>Sin preferencia</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-field">
+              <label>Cuéntame sobre tu objetivo</label>
+              <textarea name="goal" placeholder="¿Qué quieres lograr? ¿Tienes alguna condición médica o lesión que deba saber?"></textarea>
+            </div>
+            <div class="form-field">
+              <label>Idioma preferido</label>
+              <select name="language">
+                <option value="es">Español</option>
+                <option value="en">English</option>
+                <option value="both">Ambos / Both</option>
+              </select>
+            </div>
+            <button type="submit" class="form-submit" id="submitBtn">Enviar solicitud — es gratis</button>
+            <p class="form-note">📩 Recibirás confirmación en kinexiafit@gmail.com · Respuesta en menos de 24h</p>
+          </form>
+        </div>
+        <div class="form-success" id="formSuccess">
+          <div class="success-icon">✅</div>
+          <div class="success-title">¡Solicitud enviada!</div>
+          <div class="success-text">Gracias por confiar en KINEXIA™. Revisaremos tu información y te contactaremos en menos de 24 horas para confirmar tu consulta gratuita.<br><br>Si tienes urgencia, escríbenos directamente a:<br><a href="mailto:kinexiafit@gmail.com" style="color:var(--e);">kinexiafit@gmail.com</a><br>o en Instagram: <a href="https://instagram.com/kinexia_miami" style="color:var(--e);">@kinexia_miami</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ════════════════════════════════════════
+     FAQ
+════════════════════════════════════════ -->
+<section id="faq" class="section">
+  <div class="section-inner">
+    <div class="sec-header reveal">
+      <div class="label">Preguntas Frecuentes</div>
+      <h2 class="sec-title">Todo lo que <span>necesitas saber</span></h2>
+    </div>
+    <div class="faq-list reveal reveal-delay-1">
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          <div class="faq-q-text">¿Necesito experiencia previa para empezar con KINEXIA TRAIN™?</div>
+          <div class="faq-arrow">+</div>
+        </div>
+        <div class="faq-a"><div class="faq-a-inner">No. El nivel de experiencia no importa — lo que importa es tu punto de partida real, que determinamos en la evaluación inicial. Trabajamos con principiantes absolutos y atletas avanzados con el mismo rigor y método. El programa siempre parte desde donde estás tú.</div></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          <div class="faq-q-text">¿Las sesiones son presenciales o puedo hacerlas de forma virtual?</div>
+          <div class="faq-arrow">+</div>
+        </div>
+        <div class="faq-a"><div class="faq-a-inner">Ofrecemos ambas modalidades. Las sesiones presenciales se realizan en Miami, FL. Las sesiones virtuales se hacen por videollamada con el mismo nivel de atención y seguimiento. Puedes elegir la que mejor se adapte a tu estilo de vida — o combinar ambas.</div></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          <div class="faq-q-text">Estoy usando Ozempic o Tirzepatide — ¿KINEXIA puede ayudarme?</div>
+          <div class="faq-arrow">+</div>
+        </div>
+        <div class="faq-a"><div class="faq-a-inner">Sí. Tenemos protocolos específicos para personas en programas GLP-1. El ejercicio supervisado es fundamental cuando usas estos medicamentos para preservar masa muscular, combatir la fatiga y maximizar los resultados de la pérdida de peso. RESTORE también es especialmente beneficioso en este contexto.</div></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          <div class="faq-q-text">¿Cuántas sesiones por semana necesito para ver resultados?</div>
+          <div class="faq-arrow">+</div>
+        </div>
+        <div class="faq-a"><div class="faq-a-inner">Depende de tu objetivo y disponibilidad. Para cambios de composición corporal recomendamos 2-3 sesiones de TRAIN por semana. Para optimizar la recuperación, 1-2 sesiones de RESTORE complementarias. La evaluación inicial nos permite hacer una recomendación específica para tu caso.</div></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          <div class="faq-q-text">¿Ofrecen servicios en inglés también?</div>
+          <div class="faq-arrow">+</div>
+        </div>
+        <div class="faq-a"><div class="faq-a-inner">Absolutamente. KINEXIA™ es completamente bilingüe — inglés y español con igual fluidez y expertise. Puedes elegir el idioma en el que te sientes más cómodo para cada sesión. Nuestra naturaleza bilingüe es uno de nuestros diferenciales en el mercado multicultural de Miami.</div></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          <div class="faq-q-text">¿Cómo funcionan los pagos y cancelaciones?</div>
+          <div class="faq-arrow">+</div>
+        </div>
+        <div class="faq-a"><div class="faq-a-inner">Los packs mensuales se pagan por adelantado antes de la primera sesión del mes (Zelle, transferencia o tarjeta). Las cancelaciones deben hacerse con mínimo 24 horas de anticipación — cancelaciones tardías se cuentan como sesión utilizada. Las sesiones individuales se pagan antes de cada sesión.</div></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          <div class="faq-q-text">¿Pueden trabajar con mi clínica o empresa (B2B)?</div>
+          <div class="faq-arrow">+</div>
+        </div>
+        <div class="faq-a"><div class="faq-a-inner">Sí — es uno de nuestros servicios más desarrollados. KINEXIA ADVISE™ trabaja con med spas, clínicas de medicina funcional, centros de tratamiento GLP-1 y empresas que quieren implementar programas de wellness corporativo en Miami. Agenda una consulta B2B para revisar tu caso específico.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ════════════════════════════════════════
+     CONTACT
+════════════════════════════════════════ -->
+<section id="contact" class="section">
+  <div class="section-inner">
+    <div class="contact-grid">
+      <div class="reveal">
+        <div class="label">Contáctanos</div>
+        <h2 class="sec-title">Hablemos de<br><span>tu bienestar</span></h2>
+        <p class="sec-lead">Estamos en Miami y disponibles por todos los canales. Respuesta garantizada en menos de 24 horas.</p>
+        <div class="contact-channels">
+          <a href="mailto:kinexiafit@gmail.com" class="ch-card">
+            <div class="ch-icon">✉️</div>
+            <div><div class="ch-platform">Email institucional</div><div class="ch-handle">kinexiafit@gmail.com</div></div>
+          </a>
+          <a href="https://instagram.com/kinexia_miami" target="_blank" class="ch-card">
+            <div class="ch-icon">📸</div>
+            <div><div class="ch-platform">Instagram</div><div class="ch-handle">@kinexia_miami</div></div>
+          </a>
+          <a href="https://tiktok.com/@kinexia" target="_blank" class="ch-card">
+            <div class="ch-icon">🎵</div>
+            <div><div class="ch-platform">TikTok</div><div class="ch-handle">@kinexia</div></div>
+          </a>
+          <a href="#booking" class="ch-card" onclick="scrollTo('booking')">
+            <div class="ch-icon">📅</div>
+            <div><div class="ch-platform">Agenda en línea</div><div class="ch-handle">Consulta gratuita — sin compromiso</div></div>
+          </a>
+        </div>
+      </div>
+      <div class="reveal reveal-delay-2">
+        <div class="contact-map-box">
+          <div class="map-header">
+            <div class="map-title">Área de cobertura</div>
+            <div class="map-sub">Sesiones presenciales y virtuales desde Miami, FL</div>
+          </div>
+          <div class="map-visual">
+            <div class="map-pin">
+              <span class="map-pin-icon">📍</span>
+              <div class="map-pin-label">KINEXIA™</div>
+              <div class="map-pin-sub">MIAMI · FLORIDA</div>
+            </div>
+          </div>
+          <div style="padding:20px 28px;display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+            <div style="text-align:center;">
+              <div style="font-family:'Orbitron',sans-serif;font-size:16px;font-weight:700;color:var(--e);">Presencial</div>
+              <div style="font-size:12px;color:var(--mist);">Brickell · Coral Gables<br>Doral · Wynwood · Miami</div>
+            </div>
+            <div style="text-align:center;">
+              <div style="font-family:'Orbitron',sans-serif;font-size:16px;font-weight:700;color:var(--teal);">Virtual</div>
+              <div style="font-size:12px;color:var(--mist);">Disponible para<br>cualquier ciudad o país</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════
+     CTA FINAL
+════════════════════════════════════════ -->
+<section style="padding:100px 5%;text-align:center;background:linear-gradient(180deg,var(--black) 0%,#061222 50%,var(--black) 100%);border-top:1px solid var(--steel);position:relative;overflow:hidden;">
+  <div style="position:absolute;inset:0;background-image:linear-gradient(rgba(0,194,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(0,194,255,.025) 1px,transparent 1px);background-size:64px 64px;mask-image:radial-gradient(ellipse 80% 80% at 50% 50%,black,transparent);pointer-events:none;"></div>
+  <div style="position:relative;z-index:2;max-width:700px;margin:0 auto;" class="reveal">
+    <div class="label" style="margin-bottom:20px;">¿Listo para empezar?</div>
+    <div style="font-family:'Orbitron',sans-serif;font-size:clamp(28px,5vw,56px);font-weight:900;color:var(--pure);line-height:1.05;margin-bottom:20px;">Move with <span class="grad-text">purpose.</span><br>Perform with <span class="grad-text">precision.</span></div>
+    <p style="font-size:15px;color:var(--fog);margin-bottom:40px;line-height:1.85;">Tu primera consulta es gratis. Sin compromiso. Con toda la información que necesitas para tomar la mejor decisión para tu cuerpo.</p>
+    <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;">
+      <button class="btn-primary" onclick="scrollTo('booking')">Agenda ahora — es gratis</button>
+      <a href="mailto:kinexiafit@gmail.com" class="btn-outline" style="display:inline-block;padding:16px 40px;">Escríbenos</a>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════
+     FOOTER
+════════════════════════════════════════ -->
+<footer>
+  <div class="footer-main">
+    <div class="footer-brand">
+      <div class="ft-logo">KINE<span>X</span>IA™</div>
+      <div style="height:2px;width:40px;background:linear-gradient(90deg,var(--e),var(--teal));margin:8px 0 16px;"></div>
+      <p>La ciencia del movimiento al servicio de tu cuerpo. Entrenamiento personalizado, recuperación activa y asesoría en fitness en Miami, FL.</p>
+      <div class="footer-social">
+        <a href="https://instagram.com/kinexia_miami" target="_blank" class="soc-btn">📸</a>
+        <a href="https://tiktok.com/@kinexia" target="_blank" class="soc-btn">🎵</a>
+        <a href="mailto:kinexiafit@gmail.com" class="soc-btn">✉️</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Servicios</h4>
+      <ul>
+        <li><a href="#services" onclick="showService('train')">KINEXIA TRAIN™</a></li>
+        <li><a href="#services" onclick="showService('restore')">KINEXIA RESTORE™</a></li>
+        <li><a href="#services" onclick="showService('advise')">KINEXIA ADVISE™</a></li>
+        <li><a href="#booking">Consulta Gratuita</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Información</h4>
+      <ul>
+        <li><a href="#about">Sobre Álvaro Duque</a></li>
+        <li><a href="#method">El Método KINEXIA™</a></li>
+        <li><a href="#testimonials">Resultados</a></li>
+        <li><a href="#faq">Preguntas Frecuentes</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contacto</h4>
+      <ul>
+        <li><a href="mailto:kinexiafit@gmail.com">kinexiafit@gmail.com</a></li>
+        <li><a href="https://instagram.com/kinexia_miami" target="_blank">@kinexia_miami</a></li>
+        <li><a href="https://tiktok.com/@kinexia" target="_blank">@kinexia (TikTok)</a></li>
+        <li><a href="#contact">📍 Miami, Florida</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2026 KINEXIA™ · Álvaro Duque · Todos los derechos reservados · Miami, FL</div>
+    <div class="footer-legal">
+      <a href="#">Política de Privacidad</a>
+      <a href="#">Términos de Servicio</a>
+    </div>
+  </div>
+</footer>
+
+<!-- FLOATING WHATSAPP -->
+<a href="https://wa.me/13050000000?text=Hola%20KINEXIA™,%20me%20interesa%20agendar%20una%20consulta%20gratuita." target="_blank" class="float-wa" title="Escríbenos por WhatsApp">💬</a>
+
+<!-- ════════════════════════════════════════
+     JAVASCRIPT
+════════════════════════════════════════ -->
+<script>
+// ── Navbar scroll effect ──
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  navbar.classList.toggle('scrolled', window.scrollY > 40);
+}, { passive: true });
+
+// ── Smooth scroll utility ──
+function scrollTo(id) {
+  document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+}
+
+// ── Mobile menu ──
+const hamburger = document.getElementById('hamburger');
+const mobileMenu = document.getElementById('mobileMenu');
+hamburger.addEventListener('click', () => {
+  hamburger.classList.toggle('open');
+  mobileMenu.classList.toggle('open');
+  document.body.style.overflow = mobileMenu.classList.contains('open') ? 'hidden' : '';
+});
+function closeMobile() {
+  hamburger.classList.remove('open');
+  mobileMenu.classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+// ── Service tabs ──
+function showService(id, tabEl) {
+  document.querySelectorAll('.svc-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.svc-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('panel-' + id)?.classList.add('active');
+  if (tabEl) tabEl.classList.add('active');
+  else {
+    const tabs = document.querySelectorAll('.svc-tab');
+    const map = { train:0, restore:1, advise:2 };
+    tabs[map[id] ?? 0]?.classList.add('active');
+  }
+}
+
+// ── FAQ accordion ──
+function toggleFaq(qEl) {
+  const item = qEl.parentElement;
+  const isOpen = item.classList.contains('open');
+  document.querySelectorAll('.faq-item.open').forEach(i => i.classList.remove('open'));
+  if (!isOpen) item.classList.add('open');
+}
+
+// ── Scroll reveal ──
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+// ── Booking form ──
+function submitForm(e) {
+  e.preventDefault();
+  const btn = document.getElementById('submitBtn');
+  const form = document.getElementById('bookingForm');
+  const success = document.getElementById('formSuccess');
+  const formContent = document.getElementById('bookingFormContent');
+
+  btn.disabled = true;
+  btn.textContent = 'Enviando...';
+
+  const data = new FormData(form);
+  const fields = Object.fromEntries(data.entries());
+
+  // Build mailto link with form data
+  const subject = encodeURIComponent(`KINEXIA™ — Solicitud de Consulta: ${fields.name} ${fields.lastname}`);
+  const body = encodeURIComponent(
+    `Nueva solicitud de consulta KINEXIA™\n\n` +
+    `Nombre: ${fields.name} ${fields.lastname}\n` +
+    `Email: ${fields.email}\n` +
+    `Teléfono: ${fields.phone || 'No proporcionado'}\n` +
+    `Servicio: ${fields.service}\n` +
+    `Disponibilidad: ${fields.availability || 'Flexible'}\n` +
+    `Modalidad: ${fields.modality || 'Sin preferencia'}\n` +
+    `Idioma: ${fields.language}\n\n` +
+    `Objetivo / Mensaje:\n${fields.goal || 'No especificado'}\n\n` +
+    `---\nEnviado desde kinexia.com`
+  );
+
+  // Open email client
+  window.location.href = `mailto:kinexiafit@gmail.com?subject=${subject}&body=${body}`;
+
+  // Show success after short delay
+  setTimeout(() => {
+    formContent.style.display = 'none';
+    success.classList.add('show');
+  }, 1200);
+}
+
+// ── Active nav link on scroll ──
+const sections = document.querySelectorAll('section[id], div[id]');
+const navLinks = document.querySelectorAll('.nav-link');
+const navObs = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      navLinks.forEach(l => l.classList.remove('active'));
+      const active = document.querySelector(`.nav-link[href="#${e.target.id}"]`);
+      active?.classList.add('active');
+    }
+  });
+}, { threshold: 0.4 });
+document.querySelectorAll('#about,#services,#method,#testimonials,#booking,#faq,#contact')
+  .forEach(s => navObs.observe(s));
+
+// ── Counter animation for stats ──
+function animateCount(el, target, suffix='') {
+  let start = 0;
+  const dur = 1500;
+  const step = (timestamp) => {
+    if (!start) start = timestamp;
+    const prog = Math.min((timestamp - start) / dur, 1);
+    const val = Math.floor(prog * target);
+    el.textContent = val + suffix;
+    if (prog < 1) requestAnimationFrame(step);
+    else el.textContent = target + suffix;
+  };
+  requestAnimationFrame(step);
+}
+// Trigger when hero visible
+const heroObs = new IntersectionObserver((entries) => {
+  if (entries[0].isIntersecting) {
+    heroObs.disconnect();
+  }
+}, { threshold: 0.3 });
+heroObs.observe(document.getElementById('hero'));
+</script>
+
+</body>
+</html>
